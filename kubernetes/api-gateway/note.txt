@@ -1,0 +1,13 @@
+kubectl apply -f config-map.yaml
+kubectl get configMap
+kubectl apply -f service.yaml
+kubectl get service
+kubectl apply -f deployment.yaml
+kubectl get deployment
+kubectl get all
+
+kubectl rollout restart deployment.apps/api-gateway-deployment
+kubectl delete deployment.apps/api-gateway-deployment --all
+api
+http://localhost:9000/application-2/backend-java/v1/user
+http://localhost:31000/application-2/backend-java/v1/user

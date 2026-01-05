@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-gateway-backend
+  template:
+    metadata:
+      labels:
+        app: api-gateway-backend
+    spec:
+      containers:
+        - name: api-gateway-backend-containers
+          image: application2-api-gateway:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9000
+          envFrom:
+            - configMapRef:
+                name: api-gateway-config-map

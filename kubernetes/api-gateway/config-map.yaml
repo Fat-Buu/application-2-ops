@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-gateway-config-map
+  annotations:
+    immutable: "true" # Set the immutable flag to true
+data:
+  ROUTE_ID_BACKEND: backend-java
+  ROUTE_URI_BACKEND: http://backend-service:8080
+  ROUTE_PATH_BACKEND: /application-2/backend-java/**

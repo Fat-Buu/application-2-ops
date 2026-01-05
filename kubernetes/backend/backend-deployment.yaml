@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      volumes:
+        - name: secret-volume
+          secret:
+            secretName: backend-secret
+        - name: my-persistent-storage
+          persistentVolumeClaim:
+            claimName: backend-pvc # Name of the PVC created earlier
+        # - name: test-volume
+        #   hostPath:
+        #     path: /run/desktop/mnt/host/c/Users/tee/workspace_2025/application2/ops/kubernetes/backend # directory location on host
+        #     type: DirectoryOrCreate  # this field is optional
+      containers:
+        - name: backend-java-container
+          image: application2-backed-java:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+          - configMapRef:
+              name: backend-config-map
+          volumeMounts:
+            - name: secret-volume
+              readOnly: true
+              mountPath: "/etc/secret-volume"
+            - name: my-persistent-storage  # A name for the volume mount
+              mountPath: /app/sharepool/backend # The path inside the container
+            # - name: test-volume
+              # mountPath: /app/test_volume
+          livenessProbe: # ระบุ Liveness
+            httpGet:
+              path: /actuator/health/liveness # ระบุ Path ที่ไม่มีอยู่ใน Container เพื่อให้ Probe fail
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5 
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080 # Or your application's port
+            initialDelaySeconds: 10 # Time before first probe
+            periodSeconds: 5 # How often to probe
+            timeoutSeconds: 2 # Timeout for probe
+            failureThreshold: 3 # Number of consecutive failures before marking as unready
+          resources:
+            requests:
+              memory: "128Mi"
+            limits:
+              memory: "256Mi"

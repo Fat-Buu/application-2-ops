@@ -1,0 +1,35 @@
+kubectl apply -f backend-pv.yaml
+kubectl get pv
+kubectl describe pv backend-pv
+kubectl apply -f backend-pvc.yaml
+kubectl get pvc
+kubectl describe pvc backend-pvc
+kubectl apply -f backend-secret.yaml
+kubectl get secret
+kubectl apply -f my-config-map.yaml
+kubectl get configMap
+kubectl apply -f backend-service.yaml
+kubectl get service
+kubectl apply -f backend-deployment.yaml
+kubectl get deployment
+kubectl get all
+
+kubectl delete deployment.apps/backend-deployment 
+kubectl rollout restart deployment.apps/backend-deployment 
+kubectl create -f namespace.yaml
+kubectl apply -f my-config-map.yaml --namespace=backend-ns
+kubectl get configmap -n backend-ns -o yaml
+
+kubectl create deploy --image=nginx:latest nginx --replicas=2
+kubectl expose deploy nginx --type=NodePort --port=8080 -target-port=80
+kubectl get svc nginx -service -o wide
+
+kubectl scale deployment backend-deployment --replicas=0
+
+backend
+http://localhost:8080/swagger-ui/index.html
+http://localhost:30000/swagger-ui/index.html
+http://localhost:30000/backend-java
+
+api
+http://localhost:9000/application-2/backend-java/v1/user

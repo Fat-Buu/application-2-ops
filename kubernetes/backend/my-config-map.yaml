@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config-map
+data:
+  SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/application2  
+  SPRING_DATASOURCE_USERNAME: application2_user
+  # SPRING_DATASOURCE_PASSWORD: application2_password
+  CONFIG_SHAREPOOL: /app/sharepool/backend/user_image/

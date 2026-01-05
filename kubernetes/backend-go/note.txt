@@ -1,0 +1,17 @@
+docker image ls backend-go
+
+kubectl apply -f service.yaml
+kubectl get service
+kubectl get service backend-go-service
+kubectl apply -f deployment.yaml
+kubectl get deployment
+kubectl get deployment backend-go-deployment
+kubectl get all
+
+backend
+http://localhost:3000/backend-go/v1/user
+http://localhost:3000/swagger/index.html
+
+NodePort
+http://localhost:30100/backend-go/v1/user
+http://localhost:30100/swagger/index.html
