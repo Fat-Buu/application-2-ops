@@ -21,7 +21,7 @@ spec:
             claimName: backend-pvc # Name of the PVC created earlier
         # - name: test-volume
         #   hostPath:
-        #     path: /run/desktop/mnt/host/c/Users/tee/workspace_2025/application2/ops/kubernetes/backend # directory location on host
+        #     path: /run/desktop/mnt/host/c/Users/x/workspace_xxxx/application2/ops/kubernetes/backend # directory location on host
         #     type: DirectoryOrCreate  # this field is optional
       containers:
         - name: backend-java-container
